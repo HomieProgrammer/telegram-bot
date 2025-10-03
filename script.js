@@ -1,5 +1,26 @@
+// Initialize Quill editor
+var quill = new Quill('#editor', {
+  theme: 'snow',
+  placeholder: 'Describe the role, responsibilities, and perks...',
+  modules: {
+    toolbar: [
+      [{ 'header': [1, 2, 3, false] }],                // headings
+      ['bold', 'italic', 'underline', 'strike'],       // text styles
+      [{ 'list': 'ordered'}, { 'list': 'bullet' }],    // lists
+      [{ 'align': [] }],                               // alignment
+      [{ 'color': [] }, { 'background': [] }],         // colors
+      ['link', 'image'],                               // links & images
+      ['clean']                                        // remove formatting
+    ]
+  }
+});
+
+// Handle form submit
 document.getElementById("jobForm").addEventListener("submit", function(e) {
   e.preventDefault();
+
+  // Push Quill content into hidden input
+  document.getElementById("hiddenDescription").value = quill.root.innerHTML;
 
   // Collect form data
   const formData = new FormData(this);
@@ -15,7 +36,7 @@ document.getElementById("jobForm").addEventListener("submit", function(e) {
   }
 });
 
-// Example: update progress bar as user fills form
+// Progress bar updater
 const inputs = document.querySelectorAll("input, select, textarea");
 const progress = document.getElementById("progress");
 
@@ -26,21 +47,3 @@ inputs.forEach(input => {
     progress.style.width = percent + "%";
   });
 });
-// Initialize Quill editor
-var quill = new Quill('#editor', {
-  theme: 'snow',
-  placeholder: 'Describe the role, responsibilities, and perks...',
-  modules: {
-    toolbar: [
-      ['bold', 'italic', 'underline', 'strike'],        // text styles
-      [{ 'list': 'ordered'}, { 'list': 'bullet' }],     // lists
-      ['link']                                          // links
-    ]
-  }
-});
-
-// On form submit, transfer editor content to hidden input
-document.getElementById("jobForm").addEventListener("submit", function () {
-  document.getElementById("hiddenDescription").value = quill.root.innerHTML;
-});
-
