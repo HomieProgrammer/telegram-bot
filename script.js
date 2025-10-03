@@ -32,14 +32,15 @@ var quill = new Quill('#editor', {
   placeholder: 'Describe the role, responsibilities, and perks...',
   modules: {
     toolbar: [
-      ['bold', 'italic', 'underline', 'strike'],  // text styles
-      [{ 'list': 'ordered'}, { 'list': 'bullet' }],
-      ['link'] // add links
+      ['bold', 'italic', 'underline', 'strike'],        // text styles
+      [{ 'list': 'ordered'}, { 'list': 'bullet' }],     // lists
+      ['link']                                          // links
     ]
   }
 });
 
-// On form submit, put Quill content into hidden input
-document.getElementById("jobForm").onsubmit = function () {
+// On form submit, transfer editor content to hidden input
+document.getElementById("jobForm").addEventListener("submit", function () {
   document.getElementById("hiddenDescription").value = quill.root.innerHTML;
-};
+});
+
