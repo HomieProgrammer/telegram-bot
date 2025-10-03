@@ -1,91 +1,89 @@
 body {
-  font-family: "Poppins", sans-serif;
-  background: #f7f9fc;
-  margin: 0;
-  padding: 0;
+  font-family: 'Roboto', sans-serif;
+  background: #f9fafb;
+  padding: 20px;
+  color: #333;
 }
 
 .container {
-  max-width: 600px;
+  max-width: 440px;
   margin: auto;
-  padding: 20px;
 }
 
 h2 {
   text-align: center;
-  margin-bottom: 20px;
-  color: #333;
+  margin: 15px 0;
+  font-weight: 600;
+  color: #444;
 }
 
-h3 {
-  margin-bottom: 10px;
-  color: #4e73df;
+.progress-bar {
+  background: #eee;
+  border-radius: 10px;
+  overflow: hidden;
+  height: 6px;
+  margin: 20px 0;
+}
+
+.progress {
+  background: linear-gradient(90deg, #4facfe, #00f2fe);
+  height: 100%;
+  width: 25%; /* Update dynamically with JS */
 }
 
 .card {
-  background: white;
-  padding: 20px;
-  margin-bottom: 15px;
-  border-radius: 16px;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+  background: #fff;
+  border-radius: 12px;
+  padding: 18px;
+  margin-bottom: 16px;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.08);
+}
+
+.card h3 {
+  font-size: 16px;
+  margin-bottom: 12px;
+  color: #0066cc;
+  font-weight: 600;
 }
 
 label {
-  font-size: 14px;
-  font-weight: 500;
-  margin-top: 10px;
   display: block;
+  margin: 10px 0 5px;
+  font-weight: 500;
   color: #444;
 }
 
 input, select, textarea {
   width: 100%;
-  padding: 12px;
-  margin-top: 6px;
-  margin-bottom: 12px;
-  border-radius: 10px;
+  padding: 10px 12px;
   border: 1px solid #ddd;
-  background: #fafafa;
+  border-radius: 8px;
   font-size: 14px;
+  margin-bottom: 12px;
 }
 
-input:focus, select:focus, textarea:focus {
-  border-color: #4e73df;
-  box-shadow: 0 0 6px rgba(78, 115, 223, 0.4);
-  outline: none;
+textarea {
+  resize: none;
 }
 
-/* Progress Bar */
-.progress-bar {
-  height: 6px;
-  background: #eaeaea;
-  border-radius: 6px;
-  margin-bottom: 20px;
-}
-
-.progress {
-  height: 100%;
-  width: 25%;
-  background: linear-gradient(90deg, #4e73df, #1cc88a);
-  border-radius: 6px;
-  transition: width 0.4s ease;
-}
-
-/* Button */
-.submit-btn {
+button.submit-btn {
   width: 100%;
-  padding: 14px;
-  background: linear-gradient(90deg, #4e73df, #1cc88a);
-  color: white;
+  background: #0066cc;
+  color: #fff;
   border: none;
-  border-radius: 30px;
-  font-size: 16px;
+  padding: 12px;
+  font-size: 15px;
   font-weight: 600;
+  border-radius: 8px;
   cursor: pointer;
-  transition: 0.3s;
+  transition: background 0.3s ease;
 }
 
-.submit-btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+button.submit-btn:hover {
+  background: #004c99;
+}
+
+i {
+  margin-right: 6px;
+  color: #555;
 }

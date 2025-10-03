@@ -26,3 +26,20 @@ inputs.forEach(input => {
     progress.style.width = percent + "%";
   });
 });
+// Initialize Quill editor
+var quill = new Quill('#editor', {
+  theme: 'snow',
+  placeholder: 'Describe the role, responsibilities, and perks...',
+  modules: {
+    toolbar: [
+      ['bold', 'italic', 'underline', 'strike'],  // text styles
+      [{ 'list': 'ordered'}, { 'list': 'bullet' }],
+      ['link'] // add links
+    ]
+  }
+});
+
+// On form submit, put Quill content into hidden input
+document.getElementById("jobForm").onsubmit = function () {
+  document.getElementById("hiddenDescription").value = quill.root.innerHTML;
+};
