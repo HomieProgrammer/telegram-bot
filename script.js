@@ -4,32 +4,26 @@ var quill = new Quill('#editor', {
   placeholder: 'Describe the role, responsibilities, and perks...',
   modules: {
     toolbar: [
-      ['bold', 'italic', 'underline', 'strike'],        
-      [{ 'list': 'ordered'}, { 'list': 'bullet' }],     
-      ['link']                                          
+      ['bold', 'italic', 'underline', 'strike'],
+      [{ 'list': 'ordered' }, { 'list': 'bullet' }],
+      ['link']
     ]
   }
 });
 
-// Capture job form
 const jobForm = document.getElementById("jobForm");
 const hiddenDescription = document.getElementById("hiddenDescription");
-
-// Sections
-const formSection = document.getElementById("formSection");
-const previewSection = document.getElementById("previewSection");
-const previewContent = document.getElementById("previewContent");
-
-// Buttons
-const previewBtn = document.getElementById("previewBtn");
-const editBtn = document.getElementById("editJob");
-const confirmBtn = document.getElementById("confirmSubmit");
-
-// Progress bar
-const inputs = document.querySelectorAll("input, select, textarea");
 const progress = document.getElementById("progress");
 
-// Update progress bar
+// Modal elements
+const previewModal = document.getElementById("previewModal");
+const previewDetails = document.getElementById("previewDetails");
+const closeModal = document.querySelector(".close");
+const editJob = document.getElementById("editJob");
+const confirmSubmit = document.getElementById("confirmSubmit");
+
+// Progress bar update
+const inputs = document.querySelectorAll("input, select, textarea");
 inputs.forEach(input => {
   input.addEventListener("input", () => {
     const filled = [...inputs].filter(i => i.value.trim() !== "").length;
@@ -38,60 +32,58 @@ inputs.forEach(input => {
   });
 });
 
-// Show Preview
-previewBtn.addEventListener("click", function () {
+// 🟢 Show preview modal before posting
+jobForm.addEventListener("submit", function (e) {
+  e.preventDefault();
   hiddenDescription.value = quill.root.innerHTML;
 
   const formData = new FormData(jobForm);
-  let jobData = {};
-  formData.forEach((value, key) => jobData[key] = value);
+  const jobData = {};
+  formData.forEach((value, key) => (jobData[key] = value));
 
   // Fill preview content
-  previewContent.innerHTML = `
+  previewDetails.innerHTML = `
     <h3><i class="fa-solid fa-briefcase"></i> ${jobData.job_title}</h3>
     <p><i class="fa-solid fa-list-check"></i> <b>Type:</b> ${jobData.job_type}</p>
     <p><i class="fa-solid fa-industry"></i> <b>Sector:</b> ${jobData.job_sector}</p>
-    
-    <h4><i class="fa-solid fa-graduation-cap"></i> Requirements</h4>
-    <p><i class="fa-solid fa-book"></i> Education: ${jobData.education}</p>
-    <p><i class="fa-solid fa-user-tie"></i> Experience: ${jobData.experience}</p>
-    <p><i class="fa-solid fa-venus-mars"></i> Gender: ${jobData.gender}</p>
-    <p><i class="fa-solid fa-lightbulb"></i> Skills: ${jobData.skills || 'N/A'}</p>
-
-    <h4><i class="fa-solid fa-dollar-sign"></i> Compensation & Location</h4>
-    <p><i class="fa-solid fa-money-bill"></i> Salary: ${jobData.salary} ${jobData.currency}</p>
-    <p><i class="fa-solid fa-earth-africa"></i> ${jobData.country}, ${jobData.city}</p>
-
-    <h4><i class="fa-solid fa-file-lines"></i> Description</h4>
+    <hr>
+    <p><b>Education:</b> ${jobData.education}</p>
+    <p><b>Experience:</b> ${jobData.experience}</p>
+    <p><b>Gender:</b> ${jobData.gender}</p>
+    <p><b>Skills:</b> ${jobData.skills || "N/A"}</p>
+    <hr>
+    <p><b>Salary:</b> ${jobData.salary} ${jobData.currency}</p>
+    <p><b>Location:</b> ${jobData.city}, ${jobData.country}</p>
+    <hr>
+    <h4><i class="fa-solid fa-file-lines"></i> Job Description</h4>
     <div>${jobData.description}</div>
   `;
 
-  formSection.style.display = "none";
-  previewSection.style.display = "block";
+  previewModal.style.display = "block";
 });
 
-// Edit button → back to form
-editBtn.addEventListener("click", function () {
-  previewSection.style.display = "none";
-  formSection.style.display = "block";
+// 🟠 Close modal
+closeModal.addEventListener("click", () => {
+  previewModal.style.display = "none";
 });
 
-// Confirm Post → send data
-confirmBtn.addEventListener("click", function () {
+// 🟡 Edit job (close modal and go back)
+editJob.addEventListener("click", () => {
+  previewModal.style.display = "none";
+});
+
+// 🟣 Confirm post — send to Telegram WebApp
+confirmSubmit.addEventListener("click", () => {
   const formData = new FormData(jobForm);
-  let jobData = {};
-  formData.forEach((value, key) => jobData[key] = value);
+  const jobData = {};
+  formData.forEach((value, key) => (jobData[key] = value));
 
-  if (window.Telegram && window.Telegram.WebApp) {
-    window.Telegram.WebApp.sendData(JSON.stringify(jobData));
+  const tg = window.Telegram?.WebApp;
+  if (tg) {
+    tg.sendData(JSON.stringify(jobData));
+    tg.close();
   } else {
-    alert("Job would be posted! (Not in Telegram WebApp)");
+    alert("Job would be posted! (Pending)");
     console.log(jobData);
   }
-});
-
-// Prevent default form submit (only used if Post button clicked directly)
-jobForm.addEventListener("submit", function (e) {
-  e.preventDefault();
-  previewBtn.click(); // Instead of posting directly, open preview first
 });
