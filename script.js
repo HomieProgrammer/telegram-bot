@@ -73,19 +73,20 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // 🟣 Confirm post — send to Telegram WebApp
   confirmSubmit.addEventListener("click", () => {
-    const formData = new FormData(jobForm);
-    const jobData = {};
-    formData.forEach((value, key) => (jobData[key] = value));
+  const formData = new FormData(jobForm);
+  const jobData = {};
+  formData.forEach((value, key) => jobData[key] = value);
 
-    const tg = window.Telegram?.WebApp;
-    if (tg) {
-      tg.sendData(JSON.stringify(jobData));
-      tg.close(); // optional
-    } else {
-      alert("✅ Job would be posted (Telegram WebApp not active).");
-      console.log(jobData);
-    }
-  });
+  const tg = window.Telegram?.WebApp;
+  if (tg) {
+    console.log("✅ Sending job data to Telegram bot:", jobData); // add this
+    tg.sendData(JSON.stringify(jobData));
+    tg.close(); // optional
+  } else {
+    alert("⚠️ Telegram WebApp not active. Open this form via the bot.");
+  }
+});
+
 
   // 🧩 Prevent form’s default submit
   jobForm.addEventListener("submit", e => {
