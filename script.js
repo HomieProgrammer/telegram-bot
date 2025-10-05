@@ -1,7 +1,7 @@
-document.addEventListener("DOMContentLoaded", function () {
-document.addEventListener("DOMContentLoaded", function() {
+document.addEventListener("DOMContentLoaded", () => {
+
   // Initialize Quill editor
-  var quill = new Quill('#editor', {
+  const quill = new Quill('#editor', {
     theme: 'snow',
     placeholder: 'Describe the role, responsibilities, and perks...',
     modules: {
@@ -42,10 +42,11 @@ document.addEventListener("DOMContentLoaded", function() {
     const jobData = {};
     formData.forEach((value, key) => jobData[key] = value);
 
+    // Fill preview
     previewContent.innerHTML = `
       <h3><i class="fa-solid fa-briefcase"></i> ${jobData.job_title}</h3>
-      <p><b>Type:</b> ${jobData.job_type}</p>
-      <p><b>Sector:</b> ${jobData.job_sector}</p>
+      <p><i class="fa-solid fa-list-check"></i> <b>Type:</b> ${jobData.job_type}</p>
+      <p><i class="fa-solid fa-industry"></i> <b>Sector:</b> ${jobData.job_sector}</p>
       <hr>
       <p><b>Education:</b> ${jobData.education}</p>
       <p><b>Experience:</b> ${jobData.experience}</p>
@@ -59,6 +60,7 @@ document.addEventListener("DOMContentLoaded", function() {
       <div>${jobData.description}</div>
     `;
 
+    // Show preview, hide form
     formSection.style.display = "none";
     previewSection.style.display = "block";
   });
@@ -78,7 +80,7 @@ document.addEventListener("DOMContentLoaded", function() {
     const tg = window.Telegram?.WebApp;
     if (tg) {
       tg.sendData(JSON.stringify(jobData));
-      tg.close();
+      tg.close(); // optional
     } else {
       alert("✅ Job would be posted (Telegram WebApp not active).");
       console.log(jobData);
@@ -88,9 +90,6 @@ document.addEventListener("DOMContentLoaded", function() {
   // 🧩 Prevent form’s default submit
   jobForm.addEventListener("submit", e => {
     e.preventDefault();
-    previewBtn.click();
+    previewBtn.click(); // Show preview instead of posting
   });
-
 });
-});
-
