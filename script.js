@@ -1,3 +1,4 @@
+console.log("Telegram WebApp object:", window.Telegram?.WebApp);
 document.addEventListener("DOMContentLoaded", () => {
 
   // Initialize Quill editor
@@ -86,7 +87,6 @@ document.addEventListener("DOMContentLoaded", () => {
     alert("⚠️ Telegram WebApp not active. Open this form via the bot.");
   }
 });
-
 
   // 🧩 Prevent form’s default submit
   jobForm.addEventListener("submit", e => {
