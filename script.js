@@ -1,4 +1,5 @@
 console.log("Telegram WebApp object:", window.Telegram?.WebApp);
+
 document.addEventListener("DOMContentLoaded", () => {
 
   // Initialize Quill editor
@@ -74,19 +75,20 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // 🟣 Confirm post — send to Telegram WebApp
   confirmSubmit.addEventListener("click", () => {
-  const formData = new FormData(jobForm);
-  const jobData = {};
-  formData.forEach((value, key) => jobData[key] = value);
+    const formData = new FormData(jobForm);
+    const jobData = {};
+    formData.forEach((value, key) => jobData[key] = value);
 
-  const tg = window.Telegram?.WebApp;
-  if (tg) {
-    console.log("✅ Sending job data to Telegram bot:", jobData); // add this
-    tg.sendData(JSON.stringify(jobData));
-    tg.close(); // optional
-  } else {
-    alert("⚠️ Telegram WebApp not active. Open this form via the bot.");
-  }
-});
+    const tg = window.Telegram?.WebApp;
+    console.log("Telegram WebApp object:", tg);  // ✅ Debug
+    if (tg) {
+      console.log("✅ Sending job data to Telegram bot:", jobData);  // ✅ Debug
+      tg.sendData(JSON.stringify(jobData));
+      tg.close(); // optional
+    } else {
+      alert("⚠️ Telegram WebApp not active. Open this form via the bot.");
+    }
+  });
 
   // 🧩 Prevent form’s default submit
   jobForm.addEventListener("submit", e => {
